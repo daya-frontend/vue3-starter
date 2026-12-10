@@ -1,0 +1,22 @@
+@use './reset';
+@use './components';
+
+html,
+body {
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  &--column {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+}
+
+@include generate-spacing-classes;

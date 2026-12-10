@@ -1,0 +1,409 @@
+@use 'sass:map';
+@use 'sass:meta';
+
+@use './variables' as *;
+
+// Mixin Maps
+// Font
+// Font
+$font-map: (
+  0: (
+    fontSize: 0,
+  ),
+  12: (
+    fontSize: $font-size-12,
+  ),
+  14: (
+    fontSize: $font-size-14,
+  ),
+  16: (
+    fontSize: $font-size-16,
+  ),
+  18: (
+    fontSize: $font-size-18,
+  ),
+  20: (
+    fontSize: $font-size-20,
+  ),
+  // 24: (
+  //   fontSize: $font-size-24,
+  // ),
+  // 30: (
+  //   fontSize: $font-size-30,
+  // ),
+  // 36: (
+  //   fontSize: $font-size-36,
+  // ),
+  // 48: (
+  //   fontSize: $font-size-48,
+  // ),
+  // 60: (
+  //   fontSize: $font-size-60,
+   // ),
+);
+
+// Spacing
+$size-map: (
+  0: $size-0,
+  12: $size-12,
+  16: $size-16,
+  20: $size-20,
+  24: $size-24,
+  28: $size-28,
+  32: $size-32,
+  40: $size-40,
+  44: $size-44,
+  48: $size-48,
+  56: $size-56,
+  64: $size-64,
+  104: $size-104,
+);
+
+// Radius
+$radius-map: (
+  full: 100%,
+  half: 1000px,
+  xlarge: 1.5rem,
+  large: 0.75rem,
+  regular: 0.5rem,
+  small: 0.25rem,
+);
+
+// Color
+$color-map: (
+  #000000: $color-black,
+  #ffffff: $color-white,
+  #051469: $color-primary,
+  #285082: $color-secondary,
+  #555555: $color-gray-300,
+  #757575: $color-gray-400,
+  #8f8f8f: $color-gray-500,
+  #aaaaaa: $color-gray-600,
+  #dddddd: $color-gray-700,
+  #eeeeee: $color-gray-800,
+  #f8f8f8: $color-gray-900,
+);
+
+// mixins
+@mixin mobile {
+  @media (max-width: #{$breakpoint}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width : #{$breakpoint}) {
+    @content;
+  }
+}
+
+@mixin clear-fix {
+  &:after {
+    content: '';
+    display: block;
+    clear: both;
+  }
+}
+
+@mixin layout-center {
+  max-width: $min-width;
+  margin: 0 auto;
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/// Add safe area inset to any direction
+/// @param {String} $direction - top | right | bottom | left
+/// @param {Length} $base - optional base padding
+@mixin safe-area($direction, $base: 0px) {
+  @if $direction ==top {
+    padding-top: calc(#{$base} + env(safe-area-inset-top));
+  } @else if $direction ==right {
+    padding-right: calc(#{$base} + env(safe-area-inset-right));
+  } @else if $direction ==bottom {
+    padding-bottom: calc(#{$base} + env(safe-area-inset-bottom));
+  } @else if $direction ==left {
+    padding-left: calc(#{$base} + env(safe-area-inset-left));
+  }
+}
+
+@mixin word-break {
+  word-break: keep-all;
+  word-wrap: break-word;
+}
+
+@mixin ellipsis($lines: 1) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  @if $lines ==1 {
+    display: block;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: $lines;
+    word-break: break-all;
+  }
+}
+
+@mixin disabled {
+  border-color: $color-gray-300 !important;
+  background: $color-gray-200 !important;
+  color: $color-gray-500 !important;
+  cursor: default !important;
+}
+
+@mixin hidden {
+  position: absolute !important;
+  z-index: -1;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+}
+
+@mixin hide-scroll {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@mixin content($width: 10px, $height: 10px, $content: '') {
+  display: block;
+  content: $content;
+  position: absolute;
+  width: $width;
+  height: $height;
+}
+
+@mixin drag-prevent {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+@mixin box($background-color-code: #ffffff, $padding: 32, $radius-key: large) {
+  $background-color: map-get($color-map, $background-color-code);
+  $padding: map-get($size-map, $padding);
+  $radius: map-get($radius-map, $radius-key);
+
+  border-radius: $radius;
+  padding: $padding;
+  background-color: $background-color;
+}
+
+@mixin shadow {
+  box-shadow:
+    0px 3px 5px rgba(0, 0, 0, 0.02),
+    0px 0px 2px rgba(0, 0, 0, 0.05),
+    0px 1px 4px rgba(0, 0, 0, 0.08) !important;
+}
+
+@mixin input-hover-effect {
+  &:hover,
+  &:focus {
+    outline: 0;
+    // box-shadow: 0 0 0 1px $color-primary;
+    border-color: $color-gray-900;
+    transition: all 0.3s;
+  }
+}
+
+@mixin button-hover-effect {
+  &:hover,
+  &:focus {
+    box-shadow:
+      0px 3px 5px rgba(0, 0, 0, 0.02),
+      0px 0px 2px rgba(0, 0, 0, 0.05),
+      0px 1px 4px rgba(0, 0, 0, 0.08) !important;
+  }
+}
+
+@mixin scrollbar-custom-vertical {
+  /* 탭 스크롤 css 조정 */
+  &::-webkit-scrollbar {
+    width: 4px;
+    /* 가로스크롤 높이 */
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $color-gray-100;
+    /*스크롤바 뒷 배경 색상*/
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 2px;
+    /* 스크롤바 둥근 테두리 */
+    background: $color-gray-500;
+    /* 스크롤바 색상 */
+    transition: all 0.3s;
+
+    &:hover {
+      background: $color-secondary;
+      /* 스크롤바 색상 */
+    }
+  }
+}
+
+// font style 지정
+
+// weight(선택) : 700/400 (inherit: 400)
+// size(선택) : 숫자
+// color(선택) : hex code (ex. #1c1c1c)
+@mixin font($weight: null, $size: null, $color: null) {
+  // 첫 인자가 굵기가 아니라 크기인 경우: 한 칸씩 밀기
+  @if meta.type-of($weight) == number and ($weight == 0 or $weight % 100 != 0) {
+    $color: $size;
+    $size: $weight;
+    $weight: null;
+  }
+
+  @if $weight != null {
+    font-weight: map.get(
+      (
+        700: $font-weight-bold,
+        400: $font-weight-regular,
+      ),
+      $weight
+    );
+  }
+
+  @if meta.type-of($size) == number {
+    $font-config: map.get($font-map, $size);
+
+    @if $font-config == null {
+      @error "font(): $font-map에 #{$size} 크기가 없어요.";
+    }
+
+    font-size: map.get($font-config, fontSize);
+    // line-height: map.get($font-config, lineHeight);
+  }
+
+  @if $color != null {
+    color: map.get($color-map, $color);
+  }
+}
+
+@mixin generate-spacing-classes {
+  @each $key, $value in $size-map {
+    // margin
+    .ma-#{$key} {
+      margin: $value !important;
+    }
+
+    .mt-#{$key} {
+      margin-top: $value !important;
+    }
+
+    .mr-#{$key} {
+      margin-right: $value !important;
+    }
+
+    .mb-#{$key} {
+      margin-bottom: $value !important;
+    }
+
+    .ml-#{$key} {
+      margin-left: $value !important;
+    }
+
+    .mx-#{$key} {
+      margin-inline: $value !important;
+    }
+
+    .my-#{$key} {
+      margin-block: $value !important;
+    }
+
+    // padding
+    .pa-#{$key} {
+      padding: $value !important;
+    }
+
+    .pt-#{$key} {
+      padding-top: $value !important;
+    }
+
+    .pr-#{$key} {
+      padding-right: $value !important;
+    }
+
+    .pb-#{$key} {
+      padding-bottom: $value !important;
+    }
+
+    .pl-#{$key} {
+      padding-left: $value !important;
+    }
+
+    .px-#{$key} {
+      padding-inline: $value !important;
+    }
+
+    .py-#{$key} {
+      padding-block: $value !important;
+    }
+
+    .gap-#{$key} {
+      gap: $value !important;
+    }
+
+    .gap-row-#{$key} {
+      row-gap: $value !important;
+    }
+
+    .gap-col-#{$key} {
+      column-gap: $value !important;
+    }
+  }
+}
+
+@mixin custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  &::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 10px 10px transparent;
+    border: solid 3px transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    box-shadow: inset 0 0 10px 10px $colorAlphaBlack-20;
+    border: solid 3px transparent;
+    border-radius: 5px;
+  }
+
+  &::-webkit-scrollbar-button {
+    display: none;
+  }
+}
+
+@mixin custom-scrollbar-x {
+  &::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  &::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 10px 10px transparent;
+    border: solid 3px transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    box-shadow: inset 0 0 10px 10px $colorAlphaBlack-20;
+    border: solid 5px transparent;
+    border-radius: 5px;
+  }
+
+  &::-webkit-scrollbar-button {
+    display: none;
+  }
+}

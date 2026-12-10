@@ -1,0 +1,545 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-8;
+  position: relative;
+  box-sizing: border-box;
+  border: none;
+  border-radius: $radius-regular;
+  @include font(700, 14);
+
+  letter-spacing: $letter-spacing-md;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border 0.2s;
+  outline: none;
+  cursor: pointer;
+  vertical-align: top;
+
+  .icon {
+    max-width: 100%;
+    max-height: 100%;
+    font-size: 0;
+    color: transparent;
+  }
+
+  &--full {
+    flex: 1;
+    width: 100%;
+  }
+
+  &--round {
+    border-radius: $radius-half;
+  }
+
+  &--large {
+    --btn-height: #{$size-56};
+    min-height: var(--btn-height);
+    height: var(--btn-height);
+    padding: 0 $size-40;
+    @include font(18);
+    font-weight: $font-weight-bold;
+
+    .icon {
+      &:first-child {
+        margin-left: -($spacing-8);
+      }
+
+      &:last-child {
+        margin-right: -($spacing-8);
+      }
+    }
+
+    .btn__text {
+      @include font(18);
+      font-weight: $font-weight-bold;
+    }
+  }
+  &--medium {
+    --btn-height: #{$size-48};
+    min-height: var(--btn-height);
+    height: var(--btn-height);
+    padding: 0 $size-32;
+    @include font(16);
+    font-weight: $font-weight-bold;
+
+    .icon {
+      &:first-child {
+        margin-left: -($spacing-8);
+      }
+
+      &:last-child {
+        margin-right: -($spacing-8);
+      }
+    }
+
+    .btn__text {
+      @include font(16);
+      font-weight: $font-weight-bold;
+    }
+  }
+
+  &--small {
+    --btn-height: #{$size-44};
+    min-height: var(--btn-height);
+    padding: 0 $size-24;
+    @include font(14);
+    font-weight: $font-weight-bold;
+
+    .icon {
+      &:first-child {
+        margin-left: -($spacing-8);
+      }
+
+      &:last-child {
+        margin-right: -($spacing-8);
+      }
+    }
+
+    .btn__text {
+      @include font(14);
+      font-weight: $font-weight-bold;
+    }
+  }
+
+  &--primary {
+    background-color: $color-primary;
+    color: $color-white;
+
+    &:disabled,
+    &.disabled {
+      background-color: $color-gray-700;
+      color: $color-white;
+      cursor: not-allowed;
+    }
+
+    &--contrast {
+      background-color: $color-white;
+      color: $color-primary;
+
+      &:disabled,
+      &.disabled {
+        background-color: $color-gray-700;
+        color: $color-white;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  &--secondary {
+    background-color: $color-white;
+    border: 2px solid $color-primary;
+    color: $color-primary;
+
+    &:disabled,
+    &.disabled {
+      background-color: $color-gray-700;
+      border-color: $color-gray-700;
+      color: $color-white;
+      cursor: not-allowed;
+    }
+
+    &--contrast {
+      border-color: $color-white;
+      background-color: transparent;
+      color: $color-white;
+
+      &:disabled,
+      &.disabled {
+        border-color: $color-gray-700;
+        background-color: $color-gray-700;
+        color: $color-white;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  &--tertiary {
+    background-color: $color-secondary;
+    color: $color-primary;
+
+    &:disabled,
+    &.disabled {
+      background-color: $color-gray-700;
+      border-color: $color-gray-700;
+      color: $color-white;
+      cursor: not-allowed;
+    }
+  }
+
+  &--standard {
+    min-width: auto;
+    background-color: $color-white;
+    border: 1px solid $color-gray-700;
+    border-radius: 0.5rem;
+    padding: 0 1.5rem;
+    color: $color-gray-100;
+
+    &:disabled,
+    &.disabled {
+      background-color: $color-gray-700;
+      border-color: $color-gray-700;
+      color: $color-white;
+      cursor: not-allowed;
+    }
+
+    &.btn--large {
+      min-width: 80px;
+      min-height: 3.25rem;
+      height: 3.25rem;
+      padding: 0 1rem;
+    }
+
+    &.btn--small {
+      min-width: 80px;
+      min-height: 2.75rem;
+      height: 2.75rem;
+      padding: 0 1rem;
+
+      .icon {
+        &:first-child {
+          margin-left: -4px;
+        }
+
+        &:last-child {
+          margin-right: -4px;
+        }
+      }
+    }
+
+    &.btn--xsmall {
+      min-height: 2rem;
+      height: 2rem;
+      padding: 0 0.5rem;
+      gap: 0;
+
+      .btn__text {
+        @include font(14);
+        font-weight: $font-weight-regular;
+      }
+    }
+
+    &--grayscale90 {
+      border-color: $color-gray-900;
+      background-color: $color-gray-900;
+      color: $color-gray-300;
+    }
+
+    &--text-grayscale40 {
+      color: $color-gray-400;
+    }
+  }
+
+  &--point {
+    min-width: auto;
+    background-color: $color-secondary;
+    border: 1px solid $color-secondary;
+    border-radius: 0.5rem;
+    padding: 0 1.5rem;
+    color: $color-primary;
+
+    &:disabled,
+    &.disabled {
+      background-color: $color-gray-700;
+      border-color: $color-gray-700;
+      color: $color-white;
+      cursor: not-allowed;
+    }
+
+    &.btn--large {
+      min-width: 80px;
+      min-height: 3.25rem;
+      height: 3.25rem;
+      padding: 0 1rem;
+    }
+
+    &.btn--small {
+      min-width: 80px;
+      min-height: 2.75rem;
+      height: 2.75rem;
+      padding: 0 1rem;
+
+      .icon {
+        &:first-child {
+          margin-left: -4px;
+        }
+
+        &:last-child {
+          margin-right: -4px;
+        }
+      }
+    }
+
+    &.btn--xsmall {
+      min-height: 2rem;
+      height: 2rem;
+      padding: 0 0.5rem;
+      gap: 0;
+
+      .btn__text {
+        @include font(14);
+        font-weight: $font-weight-regular;
+      }
+    }
+  }
+
+  &--inline {
+    min-width: auto;
+    min-height: 2.25rem;
+    height: 2.25rem;
+    padding: 0.375rem 0.75rem;
+    background-color: $color-white;
+    border: 1px solid $color-gray-700;
+    border-radius: 0.5rem;
+    @include font(14);
+    color: $color-gray-300;
+
+    &.btn--large {
+      min-height: 2.5rem;
+      height: 2.5rem;
+    }
+
+    &:disabled,
+    &.disabled {
+      background-color: $color-gray-700;
+      border-color: $color-gray-700;
+      color: $color-white;
+      cursor: not-allowed;
+    }
+
+    .icon {
+      &:first-child {
+        margin-left: -4px;
+      }
+
+      &:last-child {
+        margin-right: -4px;
+      }
+    }
+
+    .btn__text {
+      @include font(14);
+      font-weight: $font-weight-bold;
+    }
+  }
+
+  &--utility {
+    min-width: auto;
+    min-height: 2rem;
+    height: 2rem;
+    padding: 4px 8px;
+    background-color: $color-white;
+    border: 1px solid $color-gray-700;
+    border-radius: $radius-regular;
+    @include font(14);
+    color: $color-gray-300;
+    &-radius-md {
+      border-radius: $radius-regular;
+    }
+    &-radius-sm {
+      border-radius: $radius-small;
+    }
+
+    &:disabled,
+    &.disabled {
+      background-color: $color-gray-700;
+      border-color: $color-gray-700;
+      color: $color-white;
+      cursor: not-allowed;
+    }
+
+    .icon {
+      &:first-child {
+        margin-left: -4px;
+      }
+
+      &:last-child {
+        margin-right: -4px;
+      }
+    }
+
+    .btn__text {
+      @include font(14);
+      font-weight: $font-weight-regular;
+    }
+  }
+
+  &--text {
+    min-width: auto;
+    min-height: auto;
+    height: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    color: $color-gray-300;
+    font-weight: $font-weight-regular;
+
+    word-break: keep-all;
+
+    &:disabled,
+    &.disabled {
+      color: $color-gray-700;
+      cursor: not-allowed;
+    }
+
+    .btn__text {
+      font-weight: $font-weight-regular;
+    }
+
+    &--xs {
+      @include font(12);
+
+      .btn__text {
+        @include font(12);
+      }
+    }
+
+    &--sm {
+      @include font(14);
+
+      .btn__text {
+        @include font(14);
+      }
+    }
+
+    &--lg {
+      @include font(16);
+
+      .btn__text {
+        @include font(16);
+      }
+    }
+
+    &--xl {
+      @include font(18);
+
+      .btn__text {
+        @include font(18);
+      }
+    }
+
+    &--bold:not(:disabled, .disabled) {
+      .btn__text {
+        font-weight: $font-weight-bold;
+        color: $color-gray-100;
+      }
+    }
+  }
+
+  &__text {
+    display: inline-flex;
+    align-items: center;
+    @include font(14);
+    font-weight: $font-weight-bold;
+    letter-spacing: $letter-spacing-md;
+    word-break: keep-all;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  &-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: auto;
+    min-height: auto;
+    padding: 0;
+    background-color: $color-secondary;
+    border-radius: $radius-full;
+    font-size: 0;
+    color: transparent;
+
+    &:disabled,
+    &.disabled {
+      background-color: $color-gray-700;
+      border-color: $color-gray-700;
+      color: $color-white;
+      cursor: not-allowed;
+    }
+
+    &--size56 {
+      width: $size-56;
+      height: $size-56;
+    }
+
+    &--size44 {
+      width: $size-44;
+      height: $size-44;
+    }
+
+    &--size32 {
+      width: $size-32;
+      height: $size-32;
+      background: none;
+    }
+
+    &--size28 {
+      box-sizing: content-box;
+      width: $size-28;
+      height: $size-28;
+      background-color: transparent;
+    }
+
+    &--size24 {
+      box-sizing: content-box;
+      width: $size-24;
+      height: $size-24;
+      background-color: transparent;
+    }
+
+    &--size20 {
+      box-sizing: content-box;
+      width: $size-20;
+      height: $size-20;
+      background-color: transparent;
+    }
+
+    &--size16 {
+      box-sizing: content-box;
+      width: $size-16;
+      height: $size-16;
+      background-color: transparent;
+
+      .icon {
+        background-size: $size-16 $size-16;
+      }
+    }
+
+    .btn__text {
+      font-size: 0;
+      color: transparent;
+    }
+
+    // &:has(.icon--social-naver-white) {
+    //   background-color: $colorNaver;
+    // }
+
+    // &:has(.icon--social-kakaotalk) {
+    //   background-color: $colorKakao;
+    // }
+
+    // &:has(.icon--social-google) {
+    //   background-color: $colorGrayscale-80;
+    // }
+
+    // &:has(.icon--social-apple-white) {
+    //   background-color: $colorGrayscale-10;
+    // }
+  }
+
+  &-transparent {
+    background: transparent;
+    font-size: 0;
+    color: transparent;
+  }
+
+  &-contact {
+    background: $color-secondary;
+  }
+}
